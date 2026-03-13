@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAHDIII — Support Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0b;
+    --bg2: #111110;
+    --bg3: #161614;
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.15);
+    --amber-border: rgba(245,166,35,0.3);
+    --white: #f0ede6;
+    --muted: #666660;
+    --muted2: #444440;
+    --border: rgba(255,255,255,0.06);
+    --green: #4aff91;
+    --red: #ff4a4a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--amber); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, opacity 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed; width: 32px; height: 32px;
+    border: 1px solid var(--amber); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s, height 0.2s;
+    opacity: 0.5;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 44px;
+    background: rgba(13,13,11,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--amber);
+    border: 1px solid var(--amber-border);
+    padding: 3px 10px; border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  .topbar-nav { display: flex; gap: 32px; }
+  .topbar-nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .topbar-nav a:hover, .topbar-nav a.active { color: var(--white); }
+
+  .topbar-right { display: flex; align-items: center; gap: 14px; }
+
+  .live-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+    color: var(--green); letter-spacing: 0.1em;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 1.4s infinite; }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .clock {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 120px 64px 80px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 60px; max-width: 1400px; margin: 0 auto;
+  }
+
+  .hero-left { flex: 1; }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    color: var(--muted); letter-spacing: 0.08em; margin-bottom: 28px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before { content: '[ 01 ]'; color: var(--amber); }
+  .hero-tag span { color: var(--muted2); }| 
+  .hero-tag::after { content: 'Support'; }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    line-height: 0.92; letter-spacing: 0.02em;
+    text-transform: uppercase;
+    animation: slideUp 0.6s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic; color: var(--amber);
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem; color: var(--muted); line-height: 1.7;
+    max-width: 420px; margin-top: 28px; font-weight: 300;
+    animation: slideUp 0.6s 0.15s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 44px;
+    animation: slideUp 0.6s 0.25s ease both;
+  }
+
+  .stat { border-left: 2px solid var(--amber); padding-left: 16px; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem;
+    color: var(--white); line-height: 1;
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ── AI TERMINAL ── */
+  .terminal-wrap {
+    flex: 0 0 520px;
+    animation: slideUp 0.6s 0.1s ease both;
+  }
+
+  .terminal {
+    background: #0e0e0c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(245,166,35,0.05);
+  }
+
+  .term-titlebar {
+    background: #1a1a18; padding: 11px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .term-dots { display: flex; gap: 7px; }
+  .term-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .term-dot.red { background: #ff5f57; }
+  .term-dot.yellow { background: #febc2e; }
+  .term-dot.green { background: #28c840; }
+
+  .term-title {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .term-badge {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem;
+    background: var(--amber-dim); color: var(--amber);
+    border: 1px solid var(--amber-border); border-radius: 3px;
+    padding: 2px 8px; letter-spacing: 0.08em;
+  }
+
+  .term-body {
+    padding: 20px; min-height: 420px; max-height: 420px;
+    overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem;
+  }
+
+  .term-body::-webkit-scrollbar { width: 4px; }
+  .term-body::-webkit-scrollbar-track { background: transparent; }
+  .term-body::-webkit-scrollbar-thumb { background: var(--muted2); border-radius: 2px; }
+
+  .msg { display: flex; flex-direction: column; gap: 4px; animation: fadeIn 0.3s ease; }
+
+  .msg-meta {
+    font-size: 0.65rem; color: var(--muted2); letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .msg-meta .who { color: var(--amber); }
+  .msg-meta .who.user { color: #50aaff; }
+
+  .msg-text {
+    padding: 10px 14px; border-radius: 6px; line-height: 1.6;
+    font-size: 0.82rem;
+  }
+  .msg-text.ai {
+    background: rgba(245,166,35,0.07);
+    border: 1px solid rgba(245,166,35,0.12);
+    color: var(--white); border-radius: 2px 8px 8px 8px;
+  }
+  .msg-text.user {
+    background: rgba(80,170,255,0.07);
+    border: 1px solid rgba(80,170,255,0.12);
+    color: var(--white); border-radius: 8px 2px 8px 8px;
+    align-self: flex-end; max-width: 85%;
+  }
+
+  .typing-indicator {
+    display: flex; gap: 5px; align-items: center; padding: 10px 14px;
+    background: rgba(245,166,35,0.07); border: 1px solid rgba(245,166,35,0.12);
+    border-radius: 2px 8px 8px 8px; width: fit-content;
+  }
+  .typing-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+    animation: typingBounce 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%,60%,100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  .term-input-row {
+    display: flex; align-items: center;
+    border-top: 1px solid var(--border);
+    background: #0e0e0c;
+  }
+
+  .term-prompt {
+    padding: 14px 16px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .term-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--white); font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem; padding: 14px 0; caret-color: var(--amber);
+  }
+
+  .term-input::placeholder { color: var(--muted2); }
+
+  .term-send {
+    background: var(--amber); border: none; color: var(--bg);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    font-weight: 600; padding: 0 20px; height: 100%; cursor: none;
+    letter-spacing: 0.08em; transition: opacity 0.2s;
+  }
+  .term-send:hover { opacity: 0.85; }
+
+  /* ── SECTIONS ── */
+  .divider {
+    height: 1px; background: var(--border); margin: 0 64px;
+  }
+
+  .section { padding: 80px 64px; max-width: 1400px; margin: 0 auto; }
+
+  .sec-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+    color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 32px;
+  }
+  .sec-label::before { content: attr(data-n); color: var(--amber); }
+  .sec-label::after { content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--muted2); }
+
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.03em; text-transform: uppercase;
+    line-height: 0.95; margin-bottom: 48px;
+  }
+
+  /* ── TOPIC CARDS ── */
+  .topics-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+
+  .topic-card {
+    background: var(--bg2); padding: 32px 28px; cursor: none;
+    transition: background 0.2s; position: relative; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .topic-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 2px; background: var(--amber);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .topic-card:hover { background: var(--bg3); }
+  .topic-card:hover::before { transform: scaleX(1); }
+
+  .topic-icon {
+    font-size: 1.6rem; margin-bottom: 18px; display: block;
+  }
+
+  .topic-num {
+    position: absolute; top: 20px; right: 20px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem;
+    color: var(--muted2); letter-spacing: 0.08em;
+  }
+
+  .topic-card h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    letter-spacing: 0.05em; margin-bottom: 10px; text-transform: uppercase;
+  }
+
+  .topic-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  .topic-arrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+    color: var(--amber); margin-top: 20px; letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; }
+
+  .faq-item { border-bottom: 1px solid var(--border); }
+
+  .faq-btn {
+    width: 100%; background: none; border: none; color: var(--white);
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem;
+    text-align: left; padding: 22px 0; cursor: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    transition: color 0.2s;
+  }
+  .faq-btn:hover { color: var(--amber); }
+
+  .faq-icon {
+    flex-shrink: 0; color: var(--amber);
+    font-size: 1rem; transition: transform 0.25s;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-ans {
+    max-height: 0; overflow: hidden;
+    font-size: 0.85rem; color: var(--muted); line-height: 1.75;
+    font-weight: 300; transition: max-height 0.35s ease, padding 0.25s;
+  }
+  .faq-item.open .faq-ans { max-height: 200px; padding-bottom: 22px; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+
+  .contact-method {
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 36px 32px; transition: background 0.2s; cursor: none;
+    position: relative; overflow: hidden;
+  }
+  .contact-method:hover { background: var(--bg3); }
+  .contact-method:hover .c-arrow { opacity: 1; transform: translate(2px, -2px); }
+
+  .c-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem;
+    color: var(--amber); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .contact-method h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .contact-method p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  .c-arrow {
+    position: absolute; top: 28px; right: 28px;
+    font-size: 1.1rem; color: var(--amber); opacity: 0.4;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .c-status {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+    color: var(--green); letter-spacing: 0.06em;
+  }
+  .c-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 64px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted);
+  }
+
+  .footer-logo { color: var(--amber); letter-spacing: 0.1em; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ── SUGGESTED PROMPTS ── */
+  .suggested {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sugg-btn {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+    color: var(--muted); background: transparent;
+    border: 1px solid var(--muted2); border-radius: 3px;
+    padding: 5px 10px; cursor: none;
+    transition: border-color 0.2s, color 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .sugg-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.on { opacity: 1; transform: translateY(0); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--muted2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; padding: 100px 24px 60px; }
+    .terminal-wrap { flex: 1; width: 100%; }
+    .topics-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .section { padding: 60px 24px; }
+    .divider { margin: 0 24px; }
+    .footer { flex-direction: column; gap: 16px; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">[F]</div>
+  <nav class="topbar-nav">
+    <a href="#topics" class="active">Support</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="#">← Back to Portfolio</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="clock" id="clock">--:--:--</span>
+    <div class="live-badge"><span class="live-dot"></span> AI LIVE</div>
+  </div>
+</div>
+
+<!-- HERO + AI TERMINAL -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"></div>
+    <h1>NEED<br>HELP?<br><em>I GOT YOU.</em></h1>
+    <p class="hero-sub">Ask anything about Fahdi's work, stack, projects, or availability. The AI assistant is trained on portfolio context and responds in real time.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">AI</div>
+        <div class="stat-label">Powered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">&lt;3s</div>
+        <div class="stat-label">Response</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Available</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="terminal-wrap">
+    <div class="terminal">
+      <div class="term-titlebar">
+        <div class="term-dots">
+          <div class="term-dot red"></div>
+          <div class="term-dot yellow"></div>
+          <div class="term-dot green"></div>
+        </div>
+        <div class="term-title">fahdiii@support — AI Assistant</div>
+        <div class="term-badge">AI POWERED</div>
+      </div>
+
+      <div class="term-body" id="termBody">
+        <div class="msg">
+          <div class="msg-meta"><span class="who">fahdAI</span> <span>system init</span></div>
+          <div class="msg-text ai">FahadOS v2.1 — Support kernel started.<br>
+AI assistant online. Ask me anything about Fahdi's work, projects, tech stack, or how to get in touch.<br><br>
+<span style="color:var(--amber)">></span> Type 'help' for quick commands.</div>
+        </div>
+      </div>
+
+      <div class="suggested" id="suggested">
+        <button class="sugg-btn" onclick="sendSuggestion(this)">what's your stack?</button>
+        <button class="sugg-btn" onclick="sendSuggestion(this)">show me your projects</button>
+        <button class="sugg-btn" onclick="sendSuggestion(this)">are you available for hire?</button>
+        <button class="sugg-btn" onclick="sendSuggestion(this)">how do I contact Fahdi?</button>
+      </div>
+
+      <div class="term-input-row">
+        <span class="term-prompt">></span>
+        <input class="term-input" id="termInput" placeholder="ask anything..." autocomplete="off" onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="term-send" onclick="sendMessage()">SEND ↵</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOPICS -->
+<div id="topics">
+<div class="section reveal">
+  <div class="sec-label" data-n="[ 02 ]">Browse Topics</div>
+  <div class="sec-title">WHAT DO YOU<br><em style="color:var(--amber)">NEED?</em></div>
+
+  <div class="topics-grid">
+    <div class="topic-card" onclick="askAbout('Tell me about the projects in this portfolio')">
+      <span class="topic-icon">⚡</span>
+      <span class="topic-num">01</span>
+      <h3>Projects</h3>
+      <p>Browse selected work — Python bots, web apps, automation tools, and more.</p>
+      <a class="topic-arrow" href="#">ASK AI →</a>
+    </div>
+    <div class="topic-card" onclick="askAbout('What is the tech stack used in this portfolio?')">
+      <span class="topic-icon">🔧</span>
+      <span class="topic-num">02</span>
+      <h3>Tech Stack</h3>
+      <p>Python, JS, web frameworks, APIs — get the full breakdown of tools used.</p>
+      <a class="topic-arrow" href="#">ASK AI →</a>
+    </div>
+    <div class="topic-card" onclick="askAbout('Is Fahdi available for freelance or full-time work?')">
+      <span class="topic-icon">💼</span>
+      <span class="topic-num">03</span>
+      <h3>Availability</h3>
+      <p>Looking to hire or collaborate? Find out about freelance and full-time availability.</p>
+      <a class="topic-arrow" href="#">ASK AI →</a>
+    </div>
+    <div class="topic-card" onclick="askAbout('How can I contact Fahdi?')">
+      <span class="topic-icon">📡</span>
+      <span class="topic-num">04</span>
+      <h3>Contact</h3>
+      <p>Get the best way to reach out — email, GitHub, or direct project inquiry.</p>
+      <a class="topic-arrow" href="#">ASK AI →</a>
+    </div>
+    <div class="topic-card" onclick="askAbout('What kind of automation projects has Fahdi built?')">
+      <span class="topic-icon">🤖</span>
+      <span class="topic-num">05</span>
+      <h3>Automation</h3>
+      <p>Python bots, scrapers, and automation pipelines — how they work and what they solve.</p>
+      <a class="topic-arrow" href="#">ASK AI →</a>
+    </div>
+    <div class="topic-card" onclick="askAbout('Tell me about the design philosophy and approach to code quality')">
+      <span class="topic-icon">🎯</span>
+      <span class="topic-num">06</span>
+      <h3>Philosophy</h3>
+      <p>Fast, readable, maintainable — the craft behind every line of code written.</p>
+      <a class="topic-arrow" href="#">ASK AI →</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<div id="faq">
+<div class="section reveal">
+  <div class="sec-label" data-n="[ 03 ]">Common Questions</div>
+  <div class="sec-title">FAQ</div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)">
+        What languages and frameworks does Fahdi work with?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-ans">Fahdi's core stack is Python for backend and automation, JavaScript for web interfaces, and various frameworks depending on the project. He focuses on clean, maintainable architecture — tools chosen to fit the problem, not for hype.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)">
+        Is Fahdi available for freelance projects?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-ans">Yes — select freelance projects are taken on depending on scope and timeline. Python automation, web development, and developer tooling are primary areas. Reach out via the Contact section with project details for a quick response.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)">
+        How long does it take to get a response?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-ans">The AI assistant responds instantly. For direct contact, expect a reply within 24–48 hours via email or GitHub. For time-sensitive work inquiries, mention urgency in your message.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)">
+        Can I use or contribute to the open source projects?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-ans">Most projects on GitHub are open for use and contributions. Check the individual repo's license and README for guidelines. Issues and PRs are welcomed — especially those that improve performance or readability.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)">
+        What kind of projects does Fahdi prefer?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-ans">Projects with real utility — automation that saves hours, interfaces that solve genuine friction, systems that scale. Fahdi gravitates toward developer tooling, backend systems, and anything that rewards clean engineering over surface aesthetics.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div id="contact">
+<div class="section reveal">
+  <div class="sec-label" data-n="[ 04 ]">Get in Touch</div>
+  <div class="sec-title">CONTACT</div>
+
+  <div class="contact-grid">
+    <div class="contact-method">
+      <div class="c-label">// primary</div>
+      <h3>GitHub</h3>
+      <p>Browse code, open issues, send a message. The fastest way to reach Fahdi for technical collaboration.</p>
+      <div class="c-status">github.com/co3er</div>
+      <span class="c-arrow">↗</span>
+    </div>
+    <div class="contact-method">
+      <div class="c-label">// work inquiries</div>
+      <h3>Email</h3>
+      <p>For freelance projects, full-time opportunities, or anything requiring more than a short message.</p>
+      <div class="c-status">Response within 48h</div>
+      <span class="c-arrow">↗</span>
+    </div>
+    <div class="contact-method">
+      <div class="c-label">// quick answer</div>
+      <h3>AI Assistant</h3>
+      <p>Use the terminal at the top of this page. Instant answers about projects, stack, and availability.</p>
+      <div class="c-status">Online now</div>
+      <span class="c-arrow">↗</span>
+    </div>
+    <div class="contact-method">
+      <div class="c-label">// portfolio</div>
+      <h3>Portfolio</h3>
+      <p>Head back to the main portfolio to see selected projects, the full stack, and more about the work.</p>
+      <div class="c-status">Always live</div>
+      <span class="c-arrow">↗</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">FAHDIII — SUPPORT</div>
+  <div class="footer-links">
+    <a href="#">Portfolio</a>
+    <a href="#">GitHub</a>
+    <a href="#">Back to Top ↑</a>
+  </div>
+  <div>© 2026 Fahdiii. Built with craft.</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) *.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('button, a, input').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width='50px'; ring.style.height='50px'; });
+  el.addEventListener('mouseleave', () => { ring.style.width='32px'; ring.style.height='32px'; });
+});
+
+// ── CLOCK ──
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toTimeString().slice(0,8);
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ── SCROLL REVEAL ──
+const revEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1 });
+revEls.forEach(el => revObs.observe(el));
+
+// ── FAQ ──
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── AI CHAT ──
+const SYSTEM_PROMPT = `You are an AI support assistant for Fahdi (username: fahdiii / co3er) — a software engineer who specializes in Python automation, clean web interfaces, and developer tooling. 
+
+Key facts about Fahdi:
+- Focuses on Python automation, clean web interfaces, developer tooling
+- Writes fast, readable, maintainable code
+- Available for select freelance projects
+- GitHub: github.com/co3er
+- Projects include Python bots, web apps, automation pipelines, and more
+- Philosophy: "I write code the way it was meant to be written — fast, readable, and maintainable. My interfaces don't just look good. They're built on systems that scale."
+- "When I'm not shipping features, I'm breaking things on purpose and figuring out why they broke."
+
+Respond in a concise, technical, slightly personality-driven tone — like a developer talking to another developer. Use terminal-style language occasionally. Keep answers short and punchy (2-4 sentences max unless technical detail is needed). If asked about specific project code or internal details you don't know, say so directly and suggest checking GitHub.`;
+
+let chatHistory = [];
+
+async function callClaude(userMessage) {
+  chatHistory.push({ role: "user", content: userMessage });
+
+  const apiKey = "AIzaSyDPE0kyYT2JPJ-30J9b2clH3EzoxGMJkbM";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+  const prompt = `${SYSTEM_PROMPT}\n\nUser: ${userMessage}`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }]
+    })
+  });
+
+  const data = await response.json();
+  const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || data.error?.message || "// Error: no response. Try again.";
+  chatHistory.push({ role: "assistant", content: reply });
+  return reply;
+}
+
+function appendMsg(text, who) {
+  const body = document.getElementById('termBody');
+  const div = document.createElement('div');
+  div.className = 'msg';
+
+  const ts = new Date().toTimeString().slice(0,8);
+  const whoClass = who === 'user' ? 'user' : '';
+  const whoLabel = who === 'user' ? 'visitor' : 'fahdAI';
+
+  div.innerHTML = `
+    <div class="msg-meta"><span class="who ${whoClass}">${whoLabel}</span> <span>${ts}</span></div>
+    <div class="msg-text ${who === 'user' ? 'user' : 'ai'}">${text.replace(/\n/g,'<br>')}</div>
+  `;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+function showTyping() {
+  const body = document.getElementById('termBody');
+  const div = document.createElement('div');
+  div.className = 'msg'; div.id = 'typingMsg';
+  div.innerHTML = `
+    <div class="msg-meta"><span class="who">fahdAI</span> <span>thinking...</span></div>
+    <div class="typing-indicator">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>
+  `;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingMsg');
+  if (t) t.remove();
+}
+
+async function sendMessage() {
+  const input = document.getElementById('termInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  // Hide suggestions after first use
+  document.getElementById('suggested').style.display = 'none';
+
+  appendMsg(text, 'user');
+  showTyping();
+
+  try {
+    const reply = await callClaude(text);
+    removeTyping();
+    appendMsg(reply, 'ai');
+  } catch(e) {
+    removeTyping();
+    appendMsg('// Connection error. Check console.', 'ai');
+  }
+}
+
+function sendSuggestion(btn) {
+  document.getElementById('termInput').value = btn.textContent;
+  sendMessage();
+}
+
+function askAbout(topic) {
+  document.getElementById('termInput').value = topic;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => sendMessage(), 600);
+}
+</script>
+</body>
+</html>

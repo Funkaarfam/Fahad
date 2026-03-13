@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fahdiii — Software Engineer. Python automation, web interfaces, developer tooling.">
+    <title>Fahdiii — Software Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Departure+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ─── CURSOR ────────────────────────────────────────────── -->
+    <div id="cursor-outer"></div>
+    <div id="cursor-inner"></div>
+
+    <!-- ─── BG LAYERS ────────────────────────────────────────── -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="mouse-light" id="mouse-light" aria-hidden="true"></div>
+
+    <!-- ─── LOADER ────────────────────────────────────────────── -->
+    <div id="loader" aria-hidden="true">
+        <div class="loader-inner">
+            <div class="loader-ascii">
+                <pre id="loader-art"></pre>
+            </div>
+            <div class="loader-bar-track">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+            <div class="loader-status">
+                <span class="mono loader-label" id="loader-label">BOOTING KERNEL</span>
+                <span class="mono loader-pct" id="loader-pct">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── NAVIGATION ───────────────────────────────────────── -->
+    <nav class="nav" id="main-nav" role="navigation">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo" aria-label="Home">
+                <span class="logo-brk">[</span>
+                <span class="logo-char">F</span>
+                <span class="logo-brk">]</span>
+            </a>
+            <div class="nav-links" role="list">
+                <a href="#about"   class="nav-link" role="listitem" data-n="01">About</a>
+                <a href="#work"    class="nav-link" role="listitem" data-n="02">Work</a>
+                <a href="#stack"   class="nav-link" role="listitem" data-n="03">Stack</a>
+                <a href="#contact" class="nav-link" role="listitem" data-n="04">Contact</a>
+            </div>
+            <div class="nav-meta">
+                <div class="nav-clock-wrap">
+                    <span class="mono nav-clock" id="nav-clock">00:00:00</span>
+                </div>
+                <div class="nav-live">
+                    <span class="live-dot-nav"></span>
+                    <span class="mono tiny">LIVE</span>
+                </div>
+                <button class="theme-btn" id="theme-toggle" aria-label="Toggle light/dark mode">
+                    <span class="theme-icon dark-icon">◐</span>
+                    <span class="theme-icon light-icon">◑</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="nav-scroll-bar" id="nav-scroll-bar"></div>
+    </nav>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-overlay" id="mobile-overlay">
+        <a href="#about"   class="mob-link" data-n="01">About</a>
+        <a href="#work"    class="mob-link" data-n="02">Work</a>
+        <a href="#stack"   class="mob-link" data-n="03">Stack</a>
+        <a href="#contact" class="mob-link" data-n="04">Contact</a>
+    </div>
+
+    <!-- ─── HERO ──────────────────────────────────────────────── -->
+    <section class="hero" id="hero">
+
+        <!-- Background giant text -->
+        <div class="hero-bg-word" aria-hidden="true">FAHAD</div>
+
+        <div class="hero-layout">
+
+            <!-- LEFT COL -->
+            <div class="hero-left">
+                <div class="hero-available" data-reveal="fade">
+                    <span class="avail-dot"></span>
+                    Available for freelance
+                </div>
+
+                <h1 class="hero-h1">
+                    <span class="h1-line" data-reveal="slide">Software</span>
+                    <span class="h1-line h1-italic" data-reveal="slide" style="--delay:.08s">Engineer</span>
+                    <span class="h1-line h1-outline" data-reveal="slide" style="--delay:.16s">&amp; Builder</span>
+                </h1>
+
+                <div class="hero-desc" data-reveal="fade" style="--delay:.3s">
+                    <span class="desc-rule"></span>
+                    <p>I build automation systems, clean web interfaces,<br>and developer tools that hold up under pressure.</p>
+                </div>
+
+                <div class="hero-btns" data-reveal="fade" style="--delay:.42s">
+                    <a href="https://github.com/co3er" target="_blank" rel="noopener" class="btn-fill">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        GitHub
+                    </a>
+                    <a href="#work" class="btn-outline">See work</a>
+                </div>
+            </div>
+
+            <!-- RIGHT COL — cards -->
+            <div class="hero-right" data-reveal="fade" style="--delay:.2s">
+
+                <!-- Presence card -->
+                <div class="hcard presence-hcard" id="presence-hcard">
+                    <div class="hcard-top">
+                        <span class="mono tiny hcard-label">LIVE PRESENCE</span>
+                        <span class="status-pip" id="status-pip"></span>
+                    </div>
+                    <div class="presence-body">
+                        <div class="pres-avatar-wrap">
+                            <img id="pres-avatar" src="https://cdn.discordapp.com/embed/avatars/5.png" alt="Discord avatar" width="52" height="52">
+                            <span class="pres-status-dot" id="pres-dot"></span>
+                        </div>
+                        <div class="pres-info">
+                            <strong id="pres-username">Fahdiii</strong>
+                            <span class="badge-dev mono tiny">Active Dev</span>
+                            <span class="pres-state mono tiny" id="pres-state">Connecting…</span>
+                        </div>
+                    </div>
+                    <div class="pres-activity" id="pres-activity">
+                        <span class="pa-icon">▶</span>
+                        <span id="pres-activity-text">Syncing with gateway</span>
+                    </div>
+                </div>
+
+                <!-- Spotify card -->
+                <div class="hcard spotify-hcard" id="spotify-hcard">
+                    <div class="hcard-top">
+                        <span class="mono tiny hcard-label">NOW PLAYING</span>
+                        <svg class="sp-logo" width="13" height="13" viewBox="0 0 24 24" fill="#1db954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                    </div>
+                    <div class="spotify-body">
+                        <div class="sp-art" id="sp-art">
+                            <div class="vinyl">
+                                <div class="vinyl-outer"></div>
+                                <div class="vinyl-groove"></div>
+                                <div class="vinyl-center"></div>
+                            </div>
+                        </div>
+                        <div class="sp-meta">
+                            <span class="sp-track" id="sp-track">Not Listening</span>
+                            <span class="mono tiny sp-artist" id="sp-artist">Spotify</span>
+                            <div class="eq" id="eq">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sp-rail"><div class="sp-fill" id="sp-fill"></div></div>
+                </div>
+
+                <!-- Stats card -->
+                <div class="hcard stats-hcard">
+                    <div class="hcard-top">
+                        <span class="mono tiny hcard-label">METRICS</span>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stblock">
+                            <span class="stval mono" id="st-projects">0</span>
+                            <span class="stkey tiny">Projects</span>
+                        </div>
+                        <div class="st-vr"></div>
+                        <div class="stblock">
+                            <span class="stval mono" id="st-hours">0</span>
+                            <span class="stkey tiny">Hours</span>
+                        </div>
+                        <div class="st-vr"></div>
+                        <div class="stblock">
+                            <span class="stval mono" id="st-coffee">0</span>
+                            <span class="stkey tiny">Coffees</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint">
+            <span class="mono tiny">SCROLL</span>
+            <div class="scroll-line-anim"></div>
+        </div>
+    </section>
+
+    <!-- ─── ABOUT ─────────────────────────────────────────────── -->
+    <section class="section about-section" id="about">
+        <div class="section-wrap">
+
+            <div class="sec-label" data-sr>
+                <span class="mono tiny">[ 01 ]</span>
+                <span>About</span>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-copy" data-sr>
+                    <h2 class="sec-h2">
+                        I'm Fahdiii —<br>
+                        a software engineer<br>
+                        <em>who cares about craft.</em>
+                    </h2>
+                    <p class="body-copy">
+                        Focused on Python automation, clean web interfaces, and developer tooling.
+                        I write code the way it was meant to be written — fast, readable, and maintainable.
+                        My interfaces don't just look good. They're built on systems that scale.
+                    </p>
+                    <p class="body-copy">
+                        When I'm not shipping features, I'm breaking things on purpose and figuring out why they broke.
+                    </p>
+                    <a href="https://github.com/co3er" target="_blank" rel="noopener" class="inline-link">
+                        <span class="mono">github.com/co3er</span> ↗
+                    </a>
+                </div>
+
+                <!-- Terminal -->
+                <div class="terminal" id="terminal" data-sr>
+                    <div class="term-titlebar">
+                        <div class="term-dots">
+                            <span class="tdot red"></span>
+                            <span class="tdot yellow"></span>
+                            <span class="tdot green"></span>
+                        </div>
+                        <span class="mono tiny term-title">fahad@core — zsh</span>
+                        <span class="term-hint mono tiny">/  to focus</span>
+                    </div>
+                    <div class="term-scroll" id="term-scroll">
+                        <div id="term-output">
+                            <div class="term-boot-block" id="term-boot"></div>
+                        </div>
+                        <div class="term-input-row">
+                            <span class="term-prompt">❯</span>
+                            <input type="text" id="term-input" autocomplete="off" spellcheck="false" placeholder="type 'help'…" aria-label="Terminal input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── WORK ──────────────────────────────────────────────── -->
+    <section class="section work-section" id="work">
+        <div class="section-wrap">
+
+            <div class="sec-label" data-sr>
+                <span class="mono tiny">[ 02 ]</span>
+                <span>Work</span>
+            </div>
+
+            <div class="work-head" data-sr>
+                <h2 class="sec-h2">Selected projects</h2>
+                <div class="filter-row" id="filter-row" role="group" aria-label="Filter projects">
+                    <button class="filter-chip active" data-f="all">All</button>
+                    <button class="filter-chip" data-f="python">Python</button>
+                    <button class="filter-chip" data-f="web">Web</button>
+                    <button class="filter-chip" data-f="bot">Bot</button>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+
+                <article class="proj-card" data-tags="python web" data-sr>
+                    <div class="pcard-inner">
+                        <header class="pcard-head">
+                            <span class="pcard-num mono tiny">01</span>
+                            <div class="pcard-tags">
+                                <span class="ptag">Python</span>
+                                <span class="ptag">Automation</span>
+                            </div>
+                        </header>
+                        <h3 class="pcard-title">Data Pipeline Toolkit</h3>
+                        <p class="pcard-desc">Custom scraping and ETL scripts for end-to-end workflow automation. Handles scheduling, rate limiting, error recovery, and structured JSON output for downstream consumers.</p>
+                        <div class="pcard-stack">
+                            <span>Selenium</span><span>requests</span><span>SQLite</span><span>cron</span>
+                        </div>
+                        <footer class="pcard-foot">
+                            <a href="https://github.com/co3er" target="_blank" rel="noopener" class="pcard-link">
+                                View source <span>↗</span>
+                            </a>
+                            <span class="mono tiny pcard-year">2024</span>
+                        </footer>
+                    </div>
+                </article>
+
+                <article class="proj-card proj-featured" data-tags="web python" data-sr>
+                    <div class="pcard-inner">
+                        <header class="pcard-head">
+                            <span class="pcard-num mono tiny">02</span>
+                            <div class="pcard-tags">
+                                <span class="ptag">HTML/CSS</span>
+                                <span class="ptag">JS</span>
+                                <span class="ptag ptag-featured">Featured</span>
+                            </div>
+                        </header>
+                        <h3 class="pcard-title">This Portfolio</h3>
+                        <p class="pcard-desc">Fully hand-coded with live Discord presence via Lanyard, custom Canvas particle system, interactive terminal with 15+ commands, dark/light theme engine, and scroll animations. Zero frameworks.</p>
+                        <div class="pcard-stack">
+                            <span>Vanilla JS</span><span>CSS Grid</span><span>Canvas API</span><span>Lanyard</span>
+                        </div>
+                        <footer class="pcard-foot">
+                            <a href="https://github.com/co3er" target="_blank" rel="noopener" class="pcard-link">
+                                View source <span>↗</span>
+                            </a>
+                            <span class="mono tiny pcard-year">2025</span>
+                        </footer>
+                    </div>
+                </article>
+
+                <article class="proj-card" data-tags="bot python" data-sr>
+                    <div class="pcard-inner">
+                        <header class="pcard-head">
+                            <span class="pcard-num mono tiny">03</span>
+                            <div class="pcard-tags">
+                                <span class="ptag">Discord.py</span>
+                                <span class="ptag">Bot</span>
+                            </div>
+                        </header>
+                        <h3 class="pcard-title">Discord Bot Platform</h3>
+                        <p class="pcard-desc">Feature-rich bots with slash commands, persistent SQLite state, moderation tooling, and live Lanyard presence sync. Deployed 24/7 on a Linux VPS with auto-restart.</p>
+                        <div class="pcard-stack">
+                            <span>discord.py</span><span>SQLite</span><span>Lanyard API</span><span>systemd</span>
+                        </div>
+                        <footer class="pcard-foot">
+                            <a href="https://github.com/co3er" target="_blank" rel="noopener" class="pcard-link">
+                                View source <span>↗</span>
+                            </a>
+                            <span class="mono tiny pcard-year">2024</span>
+                        </footer>
+                    </div>
+                </article>
+
+                <article class="proj-card" data-tags="python web" data-sr>
+                    <div class="pcard-inner">
+                        <header class="pcard-head">
+                            <span class="pcard-num mono tiny">04</span>
+                            <div class="pcard-tags">
+                                <span class="ptag">FastAPI</span>
+                                <span class="ptag">Python</span>
+                            </div>
+                        </header>
+                        <h3 class="pcard-title">REST API Service</h3>
+                        <p class="pcard-desc">Lightweight microservice with JWT auth, rate limiting middleware, Pydantic validation, and auto-generated Swagger docs. Dockerized and deployed behind Nginx.</p>
+                        <div class="pcard-stack">
+                            <span>FastAPI</span><span>Pydantic</span><span>JWT</span><span>Docker</span>
+                        </div>
+                        <footer class="pcard-foot">
+                            <a href="https://github.com/co3er" target="_blank" rel="noopener" class="pcard-link">
+                                View source <span>↗</span>
+                            </a>
+                            <span class="mono tiny pcard-year">2025</span>
+                        </footer>
+                    </div>
+                </article>
+
+                <article class="proj-card" data-tags="python" data-sr>
+                    <div class="pcard-inner">
+                        <header class="pcard-head">
+                            <span class="pcard-num mono tiny">05</span>
+                            <div class="pcard-tags">
+                                <span class="ptag">Python</span>
+                                <span class="ptag">CLI</span>
+                            </div>
+                        </header>
+                        <h3 class="pcard-title">Dev Productivity CLI</h3>
+                        <p class="pcard-desc">A collection of CLI utilities for daily developer tasks — project scaffolding, environment setup, git shortcuts, and report generation. Built with Click and rich terminal output.</p>
+                        <div class="pcard-stack">
+                            <span>Click</span><span>Rich</span><span>Typer</span><span>Shell</span>
+                        </div>
+                        <footer class="pcard-foot">
+                            <a href="https://github.com/co3er" target="_blank" rel="noopener" class="pcard-link">
+                                View source <span>↗</span>
+                            </a>
+                            <span class="mono tiny pcard-year">2024</span>
+                        </footer>
+                    </div>
+                </article>
+
+                <article class="proj-card" data-tags="web" data-sr>
+                    <div class="pcard-inner">
+                        <header class="pcard-head">
+                            <span class="pcard-num mono tiny">06</span>
+                            <div class="pcard-tags">
+                                <span class="ptag">Web</span>
+                                <span class="ptag">UI</span>
+                            </div>
+                        </header>
+                        <h3 class="pcard-title">Component Design System</h3>
+                        <p class="pcard-desc">A hand-crafted CSS design system with tokens, utilities, and reusable components. Dark/light themes, responsive grid, and consistent typography across all projects.</p>
+                        <div class="pcard-stack">
+                            <span>CSS Custom Props</span><span>BEM</span><span>Vanilla JS</span>
+                        </div>
+                        <footer class="pcard-foot">
+                            <a href="https://github.com/co3er" target="_blank" rel="noopener" class="pcard-link">
+                                View source <span>↗</span>
+                            </a>
+                            <span class="mono tiny pcard-year">2025</span>
+                        </footer>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- GitHub featured repo banner -->
+            <div class="gh-banner" data-sr>
+                <div class="gh-banner-left">
+                    <span class="mono tiny gh-eyebrow">FEATURED REPO</span>
+                    <h3 class="gh-rname" id="gh-rname">co3er</h3>
+                    <p class="gh-rdesc" id="gh-rdesc">Fetching repository…</p>
+                </div>
+                <div class="gh-banner-right">
+                    <div class="gh-rstats">
+                        <span class="mono gh-rstat"><span class="accent">★</span> <span id="gh-stars">—</span></span>
+                        <span class="mono gh-rstat"><span class="accent">⑂</span> <span id="gh-forks">—</span></span>
+                        <span class="gh-rlang mono tiny" id="gh-lang">Python</span>
+                    </div>
+                    <a href="https://github.com/co3er" target="_blank" rel="noopener" class="btn-fill sm">
+                        View on GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ─── STACK ─────────────────────────────────────────────── -->
+    <section class="section stack-section" id="stack">
+        <div class="section-wrap">
+
+            <div class="sec-label" data-sr>
+                <span class="mono tiny">[ 03 ]</span>
+                <span>Stack</span>
+            </div>
+
+            <h2 class="sec-h2" data-sr>Tools &amp; technologies</h2>
+
+            <div class="stack-grid">
+
+                <div class="skills-panel" data-sr>
+                    <div class="panel-label mono tiny">LANGUAGES</div>
+                    <div class="skill-list" id="skill-list">
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">Python</span><span class="mono tiny sk-pct">95%</span></div>
+                            <div class="sk-track"><div class="sk-bar" data-w="95"></div></div>
+                        </div>
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">HTML / CSS</span><span class="mono tiny sk-pct">92%</span></div>
+                            <div class="sk-track"><div class="sk-bar" data-w="92"></div></div>
+                        </div>
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">JavaScript</span><span class="mono tiny sk-pct">85%</span></div>
+                            <div class="sk-track"><div class="sk-fill sk-bar" data-w="85"></div></div>
+                        </div>
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">Bash / Shell</span><span class="mono tiny sk-pct">78%</span></div>
+                            <div class="sk-track"><div class="sk-bar" data-w="78"></div></div>
+                        </div>
+                        <div class="panel-label mono tiny" style="margin-top:24px">FRAMEWORKS</div>
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">Discord.py</span><span class="mono tiny sk-pct">90%</span></div>
+                            <div class="sk-track"><div class="sk-bar" data-w="90"></div></div>
+                        </div>
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">FastAPI</span><span class="mono tiny sk-pct">88%</span></div>
+                            <div class="sk-track"><div class="sk-bar" data-w="88"></div></div>
+                        </div>
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">Selenium</span><span class="mono tiny sk-pct">87%</span></div>
+                            <div class="sk-track"><div class="sk-bar" data-w="87"></div></div>
+                        </div>
+                        <div class="sk">
+                            <div class="sk-row"><span class="sk-name">Docker</span><span class="mono tiny sk-pct">75%</span></div>
+                            <div class="sk-track"><div class="sk-bar" data-w="75"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tools-panel" data-sr>
+                    <div class="panel-label mono tiny">TOOLCHAIN</div>
+                    <div class="tools-cloud">
+                        <span class="tool-pill size-xl">Python</span>
+                        <span class="tool-pill">VS Code</span>
+                        <span class="tool-pill size-lg">Git</span>
+                        <span class="tool-pill">Linux</span>
+                        <span class="tool-pill size-sm">Nginx</span>
+                        <span class="tool-pill">Docker</span>
+                        <span class="tool-pill size-lg">FastAPI</span>
+                        <span class="tool-pill size-sm">SQLite</span>
+                        <span class="tool-pill">Postman</span>
+                        <span class="tool-pill">Figma</span>
+                        <span class="tool-pill">GitHub Actions</span>
+                        <span class="tool-pill">Redis</span>
+                        <span class="tool-pill size-sm">tmux</span>
+                        <span class="tool-pill">BeautifulSoup</span>
+                        <span class="tool-pill size-sm">Cloudflare</span>
+                        <span class="tool-pill">REST APIs</span>
+                    </div>
+
+                    <div class="panel-label mono tiny" style="margin-top:28px">ENVIRONMENT</div>
+                    <div class="env-list">
+                        <div class="env-row">
+                            <span class="mono tiny env-k">OS</span>
+                            <span class="env-v">Linux (Ubuntu 24 LTS)</span>
+                        </div>
+                        <div class="env-row">
+                            <span class="mono tiny env-k">EDITOR</span>
+                            <span class="env-v">VS Code + Vim motions</span>
+                        </div>
+                        <div class="env-row">
+                            <span class="mono tiny env-k">SHELL</span>
+                            <span class="env-v">Zsh + Oh My Zsh</span>
+                        </div>
+                        <div class="env-row">
+                            <span class="mono tiny env-k">HOSTING</span>
+                            <span class="env-v">VPS · Cloudflare · GitHub Pages</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────────── -->
+    <section class="section contact-section" id="contact">
+        <div class="section-wrap">
+
+            <div class="sec-label" data-sr>
+                <span class="mono tiny">[ 04 ]</span>
+                <span>Contact</span>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-left" data-sr>
+                    <h2 class="contact-h2">
+                        Let's build<br>
+                        <em>something</em><br>
+                        together.
+                    </h2>
+                    <p class="body-copy">
+                        I'm open to freelance projects, interesting problems, and long-term collaborations.
+                        Reach out on any platform — I respond within 24 hours.
+                    </p>
+
+                    <div class="contact-links-list">
+                        <a href="https://github.com/co3er" target="_blank" rel="noopener" class="cl-row">
+                            <div class="cl-ico">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            </div>
+                            <div class="cl-body">
+                                <span class="cl-name">GitHub</span>
+                                <span class="mono tiny cl-val">co3er</span>
+                            </div>
+                            <span class="cl-arr">↗</span>
+                        </a>
+                        <a href="https://discord.com/users/1097187597048086548" target="_blank" rel="noopener" class="cl-row cl-discord">
+                            <div class="cl-ico">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.102 18.079.114 18.1.132 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+                            </div>
+                            <div class="cl-body">
+                                <span class="cl-name">Discord</span>
+                                <span class="mono tiny cl-val">fahdiii</span>
+                            </div>
+                            <span class="cl-arr">↗</span>
+                        </a>
+                        <a href="mailto:your-email@example.com" class="cl-row cl-email">
+                            <div class="cl-ico">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div class="cl-body">
+                                <span class="cl-name">Email</span>
+                                <span class="mono tiny cl-val">your-email@example.com</span>
+                            </div>
+                            <span class="cl-arr">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="avail-card" data-sr>
+                    <div class="avail-header mono tiny">AVAILABILITY</div>
+                    <div class="avail-status">
+                        <div class="avail-pulse-wrap">
+                            <span class="avail-pulse"></span>
+                        </div>
+                        <div>
+                            <strong class="avail-open">Open to work</strong>
+                            <span class="mono tiny avail-type">Freelance · Collab · Part-time</span>
+                        </div>
+                    </div>
+                    <div class="avail-divider"></div>
+                    <div class="avail-row">
+                        <span class="mono tiny avail-k">TIMEZONE</span>
+                        <span class="mono avail-v" id="avail-tz">AST / UTC+3</span>
+                    </div>
+                    <div class="avail-row">
+                        <span class="mono tiny avail-k">LOCAL TIME</span>
+                        <span class="mono avail-v" id="avail-time">—</span>
+                    </div>
+                    <div class="avail-row">
+                        <span class="mono tiny avail-k">RESPONSE</span>
+                        <span class="mono avail-v">&lt; 24 hours</span>
+                    </div>
+                    <div class="avail-row">
+                        <span class="mono tiny avail-k">LANGUAGES</span>
+                        <span class="mono avail-v">English · Arabic</span>
+                    </div>
+                    <div class="avail-divider"></div>
+                    <a href="mailto:your-email@example.com" class="btn-fill avail-btn">
+                        Send message ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ────────────────────────────────────────────── -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-wrap">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <span class="logo-brk">[</span><span class="logo-char">F</span><span class="logo-brk">]</span>
+                    <span class="footer-name">Fahdiii</span>
+                </div>
+                <div class="footer-uptime-block">
+                    <span class="mono tiny">SESSION UPTIME</span>
+                    <span class="mono" id="footer-uptime">0s</span>
+                </div>
+            </div>
+            <div class="footer-hr"></div>
+            <div class="footer-bottom">
+                <span class="mono tiny footer-copy">© 2026 Fahdiii. All rights reserved.</span>
+                <div class="footer-nav">
+                    <a href="https://github.com/co3er" target="_blank" rel="noopener" class="fn-link">GitHub</a>
+                    <a href="https://discord.com/users/1097187597048086548" target="_blank" rel="noopener" class="fn-link">Discord</a>
+                    <a href="mailto:your-email@example.com" class="fn-link">Email</a>
+                </div>
+                <span class="mono tiny footer-build">FahadOS v3.1</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

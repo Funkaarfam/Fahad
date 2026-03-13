@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Lost in the System | FahadOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Departure+Mono&display=swap" rel="stylesheet">
+    <style>
+/* ════════════════════════════════════════════════════════════
+   404.html — STANDALONE STYLES
+   Full atmosphere: scanlines · glitch · matrix rain
+════════════════════════════════════════════════════════════ */
+
+/* ── Tokens ────────────────────────────────────────────────── */
+:root {
+    --bg:       #050608;
+    --bg-2:     #0b0d10;
+    --surface:  rgba(12, 14, 18, 0.9);
+    --line:     rgba(255, 255, 255, 0.07);
+    --a:        #ffb93c;
+    --a-dim:    rgba(255, 185, 60, 0.1);
+    --red:      #f87171;
+    --green:    #4ade80;
+    --t1:       #f0f1f3;
+    --t2:       #8a9099;
+    --t3:       #3e4348;
+    --font-d:   'Bebas Neue', sans-serif;
+    --font-b:   'Instrument Sans', sans-serif;
+    --font-m:   'Departure Mono', monospace;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    width: 100%; height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--t1);
+    font-family: var(--font-b);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    cursor: none;
+    user-select: none;
+}
+
+a { color: inherit; text-decoration: none; }
+button { background: none; border: none; cursor: none; color: inherit; font: inherit; }
+
+/* ── Cursor ────────────────────────────────────────────────── */
+#c-outer {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255, 185, 60, 0.5);
+    transition: width 0.2s, height 0.2s;
+}
+#c-inner {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    width: 5px; height: 5px;
+    background: var(--a);
+}
+
+/* ── Background layers ─────────────────────────────────────── */
+#rain-canvas {
+    position: fixed; inset: 0; z-index: 0; opacity: 0.06; pointer-events: none;
+}
+
+#particle-canvas {
+    position: fixed; inset: 0; z-index: 1; opacity: 0.15; pointer-events: none;
+}
+
+.vignette {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(ellipse 90% 90% at 50% 50%, transparent 35%, rgba(0,0,0,0.7) 100%);
+}
+
+.scanlines {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0, 0, 0, 0.04) 3px,
+        rgba(0, 0, 0, 0.04) 6px
+    );
+    animation: scanMove 8s linear infinite;
+}
+@keyframes scanMove { to { background-position-y: 100px; } }
+
+.grain-404 {
+    position: fixed; inset: 0; z-index: 4; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    opacity: 0.7;
+}
+
+/* ── Page ──────────────────────────────────────────────────── */
+.page {
+    position: relative;
+    z-index: 10;
+    width: 100vw; height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 24px;
+}
+
+/* ── Giant 404 glitch ──────────────────────────────────────── */
+.glitch-wrap {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.glitch-num {
+    font-family: var(--font-d);
+    font-size: clamp(120px, 22vw, 220px);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: var(--t1);
+    position: relative;
+    display: block;
+}
+
+.glitch-num::before,
+.glitch-num::after {
+    content: '404';
+    position: absolute;
+    inset: 0;
+    font-family: var(--font-d);
+    font-size: inherit;
+    letter-spacing: -0.02em;
+    line-height: 0.88;
+}
+
+.glitch-num::before {
+    color: var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%);
+    animation: glitch-top 4s 2s infinite;
+}
+
+.glitch-num::after {
+    color: var(--a);
+    clip-path: polygon(0 70%, 100% 70%, 100% 100%, 0 100%);
+    animation: glitch-bot 4s 2s infinite;
+}
+
+@keyframes glitch-top {
+    0%,88%,100% { transform: translateX(0); opacity: 0; }
+    90%          { transform: translateX(-5px) skewX(-1deg); opacity: 1; }
+    92%          { transform: translateX(5px) skewX(1deg); opacity: 1; }
+    94%          { transform: translateX(-3px); opacity: 1; }
+    96%          { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes glitch-bot {
+    0%,88%,100% { transform: translateX(0); opacity: 0; }
+    91%          { transform: translateX(5px) skewX(1deg); opacity: 1; }
+    93%          { transform: translateX(-5px) skewX(-1deg); opacity: 1; }
+    95%          { transform: translateX(2px); opacity: 1; }
+    97%          { transform: translateX(0); opacity: 0; }
+}
+
+/* RGB shift occasional effect */
+.glitch-num.rgb-shift::before {
+    color: rgba(255, 0, 80, 0.8);
+    mix-blend-mode: screen;
+    animation: none;
+    clip-path: none;
+    opacity: 0.6;
+    transform: translateX(-3px);
+}
+.glitch-num.rgb-shift::after {
+    color: rgba(0, 255, 200, 0.8);
+    mix-blend-mode: screen;
+    animation: none;
+    clip-path: none;
+    opacity: 0.6;
+    transform: translateX(3px);
+}
+
+/* ── Terminal box ──────────────────────────────────────────── */
+.err-terminal {
+    width: min(540px, 92vw);
+    background: rgba(4, 5, 8, 0.95);
+    border: 1px solid rgba(255, 185, 60, 0.18);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 0 80px rgba(255, 185, 60, 0.04), 0 24px 80px rgba(0,0,0,0.5);
+    animation: dropIn 0.8s var(--ease-out) both;
+    animation-delay: 0.1s;
+}
+
+@keyframes dropIn {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.et-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    background: rgba(255,255,255,0.025);
+    border-bottom: 1px solid var(--line);
+}
+
+.et-dots { display: flex; gap: 5px; }
+.etd { width: 10px; height: 10px; border-radius: 50%; }
+.etd-r { background: #ff5f57; }
+.etd-y { background: #febc2e; }
+.etd-g { background: #28c840; }
+.et-title { font-family: var(--font-m); font-size: 10px; color: var(--t3); letter-spacing: 0.05em; }
+
+.et-body {
+    padding: 18px 18px 14px;
+    font-family: var(--font-m);
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+.et-line { display: block; }
+.et-prompt { color: var(--a); }
+.et-cmd    { color: var(--t1); }
+.et-err    { color: var(--red); }
+.et-ok     { color: var(--green); }
+.et-dim    { color: var(--t3); }
+.et-hi     { color: var(--a); }
+.et-path   { color: var(--t2); }
+
+.et-divider { height: 1px; background: var(--line); margin: 10px 0; }
+
+.et-blink {
+    display: inline-block;
+    width: 7px; height: 13px;
+    background: var(--a);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ── Message ───────────────────────────────────────────────── */
+.err-msg {
+    text-align: center;
+    margin-bottom: 28px;
+    animation: dropIn 0.7s 0.2s var(--ease-out) both;
+}
+
+.err-title {
+    font-family: var(--font-d);
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+    color: var(--t1);
+}
+
+.err-sub {
+    font-size: 14px;
+    color: var(--t2);
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* ── Action buttons ────────────────────────────────────────── */
+.err-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: dropIn 0.7s 0.3s var(--ease-out) both;
+}
+
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: var(--a);
+    color: #05060a;
+    font-family: var(--font-d);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    border-radius: 10px;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: none;
+}
+.btn-home:hover {
+    background: #ffd070;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(255, 185, 60, 0.3);
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: 1px solid var(--line);
+    color: var(--t2);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    cursor: none;
+}
+.btn-back:hover {
+    border-color: rgba(255, 185, 60, 0.35);
+    color: var(--t1);
+    transform: translateY(-2px);
+}
+
+/* ── Status bar (bottom left) ──────────────────────────────── */
+.status-bar {
+    position: fixed;
+    bottom: 24px; left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-m);
+    font-size: 10px;
+    color: var(--t3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 20;
+    animation: fadeUp 0.6s 0.5s both;
+}
+
+.sb-err-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 6px var(--red);
+    animation: errPulse 2s ease infinite;
+}
+@keyframes errPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* ── Version (bottom right) ───────────────────────────────── */
+.version-tag {
+    position: fixed;
+    bottom: 24px; right: 28px;
+    font-family: var(--font-m);
+    font-size: 10px;
+    color: var(--t3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    z-index: 20;
+    animation: fadeUp 0.6s 0.6s both;
+}
+
+/* ── Keyboard hint ─────────────────────────────────────────── */
+.kbd-hints {
+    position: fixed;
+    bottom: 24px;
+    left: 50%; transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 20;
+    animation: fadeUp 0.6s 0.7s both;
+}
+
+.kbd-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-m);
+    font-size: 10px;
+    color: var(--t3);
+}
+
+.kbd {
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: var(--font-m);
+    font-size: 10px;
+    color: var(--t3);
+    background: rgba(255,255,255,0.03);
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 500px) {
+    .glitch-num { font-size: 28vw; }
+    .status-bar, .version-tag, .kbd-hints { display: none; }
+    body { cursor: auto; }
+    #c-outer, #c-inner { display: none; }
+    a, button { cursor: pointer; }
+    .err-actions { flex-direction: column; width: 100%; max-width: 300px; }
+    .btn-home, .btn-back { justify-content: center; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Cursor -->
+    <div id="c-outer"></div>
+    <div id="c-inner"></div>
+
+    <!-- Background canvases -->
+    <canvas id="rain-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Atmosphere -->
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+    <div class="grain-404"></div>
+
+    <!-- Main page -->
+    <div class="page">
+
+        <!-- Glitch 404 -->
+        <div class="glitch-wrap">
+            <span class="glitch-num" id="glitch-num">404</span>
+        </div>
+
+        <!-- Terminal output -->
+        <div class="err-terminal">
+            <div class="et-titlebar">
+                <div class="et-dots">
+                    <span class="etd etd-r"></span>
+                    <span class="etd etd-y"></span>
+                    <span class="etd etd-g"></span>
+                </div>
+                <span class="et-title">fahad@core — error.log</span>
+                <div style="width:52px"></div>
+            </div>
+            <div class="et-body">
+                <span class="et-line">
+                    <span class="et-prompt">❯</span>
+                    <span class="et-cmd"> cd <span class="et-path" id="typed-path"></span></span>
+                </span>
+                <span class="et-line">
+                    <span class="et-err">bash: cd: <span class="et-hi" id="typed-path-2"></span>: No such file or directory</span>
+                </span>
+                <span class="et-line et-dim" style="margin-top:4px">Exit status: <span class="et-err">1</span></span>
+                <div class="et-divider"></div>
+                <span class="et-line"><span class="et-prompt">❯</span><span class="et-cmd"> ls -la</span></span>
+                <span class="et-line et-dim">total 5</span>
+                <span class="et-line et-dim">drwxr-xr-x  about/</span>
+                <span class="et-line et-dim">drwxr-xr-x  work/</span>
+                <span class="et-line et-dim">drwxr-xr-x  stack/</span>
+                <span class="et-line et-dim">drwxr-xr-x  contact/</span>
+                <span class="et-line"><span class="et-err">?---------  <span class="et-hi" id="typed-path-3"></span>  [NOT FOUND — HTTP 404]</span></span>
+                <div class="et-divider"></div>
+                <span class="et-line"><span class="et-prompt">❯</span><span class="et-cmd"> echo $?</span></span>
+                <span class="et-line"><span class="et-ok">→ HTTP 404 — Resource does not exist on this server.</span></span>
+                <span class="et-line" style="margin-top:4px">
+                    <span class="et-prompt">❯</span>
+                    <span class="et-blink"></span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Error message -->
+        <div class="err-msg">
+            <h1 class="err-title">Page Not Found</h1>
+            <p class="err-sub">
+                The path you followed doesn't exist, was removed, or never existed.
+                Let's get you back to somewhere real.
+            </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="err-actions">
+            <a href="index.html" class="btn-home">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Return Home
+            </a>
+            <a href="javascript:history.back()" class="btn-back">← Go Back</a>
+        </div>
+
+    </div>
+
+    <!-- HUD elements -->
+    <div class="status-bar">
+        <span class="sb-err-dot"></span>
+        <span>PROCESS TERMINATED — EXIT CODE 404</span>
+    </div>
+
+    <div class="version-tag">FahadOS v3.1 — error.log</div>
+
+    <div class="kbd-hints">
+        <div class="kbd-hint"><span class="kbd">↵</span> go home</div>
+        <div class="kbd-hint"><span class="kbd">⌫</span> go back</div>
+        <div class="kbd-hint"><span class="kbd">esc</span> go home</div>
+    </div>
+
+    <script>
+    /* ──────────────────────────────────────────────────────
+       CURSOR
+    ────────────────────────────────────────────────────── */
+    const co = document.getElementById('c-outer');
+    const ci = document.getElementById('c-inner');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        ci.style.left = mx + 'px';
+        ci.style.top  = my + 'px';
+    });
+
+    (function trackOuter() {
+        rx += (mx - rx) * 0.1;
+        ry += (my - ry) * 0.1;
+        co.style.left = rx + 'px';
+        co.style.top  = ry + 'px';
+        requestAnimationFrame(trackOuter);
+    })();
+
+    document.addEventListener('mouseover', e => {
+        if (e.target.closest('a, button')) { co.style.width = '52px'; co.style.height = '52px'; }
+    });
+    document.addEventListener('mouseout', e => {
+        if (e.target.closest('a, button')) { co.style.width = '36px'; co.style.height = '36px'; }
+    });
+
+    /* ──────────────────────────────────────────────────────
+       TYPE URL PATH INTO TERMINAL
+    ────────────────────────────────────────────────────── */
+    const rawPath  = decodeURIComponent(window.location.pathname);
+    const pagePath = rawPath.length > 1 ? rawPath : '/unknown-route';
+
+    function typeInto(el, text, speed = 38) {
+        if (!el) return Promise.resolve();
+        return new Promise(res => {
+            let i = 0;
+            const iv = setInterval(() => {
+                el.textContent += text[i++];
+                if (i >= text.length) { clearInterval(iv); res(); }
+            }, speed);
+        });
+    }
+
+    const p1 = document.getElementById('typed-path');
+    const p2 = document.getElementById('typed-path-2');
+    const p3 = document.getElementById('typed-path-3');
+
+    typeInto(p1, pagePath, 35)
+        .then(() => typeInto(p2, pagePath, 20))
+        .then(() => typeInto(p3, pagePath, 15));
+
+    /* ──────────────────────────────────────────────────────
+       MATRIX RAIN (green digital rain)
+    ────────────────────────────────────────────────────── */
+    const rain   = document.getElementById('rain-canvas');
+    const rCtx   = rain.getContext('2d');
+
+    rain.width  = window.innerWidth;
+    rain.height = window.innerHeight;
+
+    const CHARS  = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ01ハヒフヘホマミムメモヤユヨラリルレロワ01ヲン';
+    const COL_W  = 16;
+    const cols   = Math.floor(rain.width / COL_W);
+    const drops  = Array.from({ length: cols }, () => Math.random() * -rain.height / 16);
+
+    function drawRain() {
+        rCtx.fillStyle = 'rgba(5, 6, 8, 0.05)';
+        rCtx.fillRect(0, 0, rain.width, rain.height);
+
+        rCtx.font       = `${COL_W - 2}px 'Departure Mono', monospace`;
+        rCtx.fillStyle  = '#4ade80';
+
+        for (let i = 0; i < drops.length; i++) {
+            const char = CHARS[Math.floor(Math.random() * CHARS.length)];
+            rCtx.globalAlpha = 0.15 + Math.random() * 0.25;
+            rCtx.fillText(char, i * COL_W, drops[i] * COL_W);
+            rCtx.globalAlpha = 1;
+
+            if (drops[i] * COL_W > rain.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i] += 0.4;
+        }
+        requestAnimationFrame(drawRain);
+    }
+    drawRain();
+
+    /* ──────────────────────────────────────────────────────
+       PARTICLE CANVAS
+    ────────────────────────────────────────────────────── */
+    const pc   = document.getElementById('particle-canvas');
+    const pCtx = pc.getContext('2d');
+    pc.width   = window.innerWidth;
+    pc.height  = window.innerHeight;
+
+    const pts = Array.from({ length: 40 }, () => ({
+        x:  Math.random() * pc.width,
+        y:  Math.random() * pc.height,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r:  Math.random() * 1.2 + 0.4,
+    }));
+
+    function drawPts() {
+        pCtx.clearRect(0, 0, pc.width, pc.height);
+        const LINK = 120;
+
+        for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+                const dx = pts[i].x - pts[j].x;
+                const dy = pts[i].y - pts[j].y;
+                const d  = Math.sqrt(dx * dx + dy * dy);
+                if (d < LINK) {
+                    pCtx.beginPath();
+                    pCtx.moveTo(pts[i].x, pts[i].y);
+                    pCtx.lineTo(pts[j].x, pts[j].y);
+                    pCtx.strokeStyle = `rgba(255, 185, 60, ${(1 - d / LINK) * 0.12})`;
+                    pCtx.lineWidth = 0.5;
+                    pCtx.stroke();
+                }
+            }
+        }
+
+        pts.forEach(p => {
+            pCtx.beginPath();
+            pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            pCtx.fillStyle = 'rgba(255, 185, 60, 0.2)';
+            pCtx.fill();
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > pc.width)  p.vx *= -1;
+            if (p.y < 0 || p.y > pc.height) p.vy *= -1;
+        });
+        requestAnimationFrame(drawPts);
+    }
+    drawPts();
+
+    /* ──────────────────────────────────────────────────────
+       RANDOM RGB GLITCH INTERVAL
+    ────────────────────────────────────────────────────── */
+    const glitchEl = document.getElementById('glitch-num');
+
+    setInterval(() => {
+        if (Math.random() > 0.85) {
+            glitchEl?.classList.add('rgb-shift');
+            setTimeout(() => glitchEl?.classList.remove('rgb-shift'), 80 + Math.random() * 120);
+        }
+    }, 1800);
+
+    /* ──────────────────────────────────────────────────────
+       KEYBOARD SHORTCUTS
+    ────────────────────────────────────────────────────── */
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === 'Escape') {
+            window.location.href = 'index.html';
+        }
+        if (e.key === 'Backspace') {
+            history.back();
+        }
+    });
+
+    /* ──────────────────────────────────────────────────────
+       CANVAS RESIZE
+    ────────────────────────────────────────────────────── */
+    window.addEventListener('resize', () => {
+        rain.width  = pc.width  = window.innerWidth;
+        rain.height = pc.height = window.innerHeight;
+    });
+
+    /* ──────────────────────────────────────────────────────
+       CONSOLE
+    ────────────────────────────────────────────────────── */
+    console.log('%c 404 — FahadOS ', 'background:#f87171;color:#050608;font-family:monospace;font-size:14px;font-weight:bold;padding:6px 12px;border-radius:4px');
+    console.log('%c You got lost. Press Enter to go home. ', 'color:#8a9099;font-family:monospace;font-size:11px');
+    </script>
+
+</body>
+</html>
